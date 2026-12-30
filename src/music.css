@@ -1,0 +1,269 @@
+aside .yt-launch {
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  color: #eee;
+}
+.yt-launch small {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.yt {
+  margin: auto;
+  width: min(920px, 96vw);
+  height: min(640px, 94dvh);
+  max-height: 96dvh;
+  border: 1px solid #484848;
+  border-radius: 13px;
+  color: #eee;
+  background: #191919;
+  box-shadow: 0 24px 80px #000a;
+  overflow: hidden;
+}
+.yt::backdrop {
+  background: #0009;
+  backdrop-filter: blur(4px);
+}
+.yt[open],
+.yt-results,
+.yt-edit,
+.yt fieldset,
+.yt-empty {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.yt-head,
+.yt-summary,
+.yt-tabs,
+.yt-search,
+.yt-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.yt-head {
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(#303030, #242424);
+  font-size: 16px;
+}
+.yt small {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  color: #bbb;
+  font-weight: 600;
+}
+.yt-head small {
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+.yt span:not(.slide-box, .slide-line),
+.yt-empty {
+  font-size: 12px;
+  color: #adadad;
+}
+.yt-head button,
+.yt-tabs span {
+  margin-left: auto;
+}
+.yt button {
+  padding: 6px 9px;
+}
+.yt-body {
+  display: grid;
+  grid-template-columns: minmax(405px, 1fr) 320px;
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+}
+.yt-results {
+  padding: 16px 12px 8px;
+}
+.yt-search,
+.yt-edit input,
+.yt select {
+  background: #111;
+  border: 1px solid #414141;
+  box-shadow: inset 0 2px 4px #0004;
+  padding: 0 10px;
+  height: 34px;
+  border-radius: 6px;
+  color: #eee;
+  font-size: 13px;
+  width: 100%;
+  min-width: 0;
+}
+.yt-search {
+  min-height: 38px;
+  color: #aaa;
+}
+.yt-search input {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+  color: white;
+}
+.yt-search:focus-within,
+.yt-edit :is(input, select):focus {
+  outline: 1px solid var(--accent);
+}
+.yt-tabs {
+  padding: 12px 0;
+  gap: 5px;
+  font-size: 12px;
+}
+.yt-tabs button,
+.yt-search button {
+  background: transparent;
+  border-color: transparent;
+  color: #bbb;
+}
+.yt-tabs button[aria-pressed="true"] {
+  background: #393939;
+  color: white;
+  border-color: #505050;
+}
+.yt-list,
+.yt-edit {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.yt-list button {
+  display: grid;
+  grid-template-columns: 40px 1fr 65px 32px 38px 18px;
+  width: 100%;
+  background: transparent;
+  border-color: transparent;
+  text-align: left;
+  padding: 9px;
+}
+.yt-list button:hover,
+.yt-tabs button:hover {
+  background: #292929;
+}
+.yt-list button[aria-pressed="true"] {
+  background: #333;
+  border-color: #555;
+  box-shadow: inset 3px 0 var(--accent);
+}
+.yt-list img,
+.yt-summary img {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+}
+.yt-list b {
+  font-size: 11px;
+  background: #12121288;
+  padding: 3px;
+  text-align: center;
+  border-radius: 4px;
+  color: #ddd;
+}
+.yt-list svg {
+  color: #aaa;
+}
+.yt-list svg[aria-label="Downloaded"] {
+  color: var(--accent);
+}
+.yt-list div,
+.yt-summary div {
+  min-width: 0;
+}
+.yt-list strong,
+.yt-list div > span:not(.slide-box),
+.yt-summary strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.yt-edit {
+  padding: 18px;
+  background: #222;
+  border-left: 1px solid var(--line);
+  gap: 14px;
+}
+.yt-summary img {
+  width: 54px;
+  height: 54px;
+}
+.yt-summary strong {
+  font-size: 15px;
+}
+.yt fieldset {
+  gap: 10px;
+  flex-shrink: 0;
+}
+.yt-edit label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: #bbb;
+  min-width: 0;
+}
+.yt-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.yt-edit button {
+  margin-top: auto;
+  min-height: 38px;
+  font-weight: 600;
+}
+.yt-submit,
+.yt-submit:hover {
+  background: #eee;
+  color: #151515;
+}
+.yt-submit:hover {
+  filter: brightness(0.9);
+}
+.yt-progress {
+  background: linear-gradient(#485761, #485761) left center/no-repeat;
+  animation: yt-fill 1.3s linear forwards;
+}
+@keyframes yt-fill {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+.yt-empty {
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px;
+}
+.yt-edit p {
+  color: #ffa989;
+}
+@media (max-width: 770px) {
+  .yt-body {
+    grid-template-columns: 1fr;
+  }
+  .yt-results {
+    min-height: 330px;
+  }
+  .yt-edit {
+    overflow: visible;
+  }
+  .yt-head span {
+    font-size: 10px;
+  }
+  .yt-list button {
+    gap: 5px;
+    grid-template-columns: 34px 1fr 55px 30px 32px 16px;
+  }
+}
+
+.yt [role="alert"] {
+  color: #ffa989;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}

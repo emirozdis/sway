@@ -1,0 +1,106 @@
+.slide-box,
+.slide-line {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.slide-line {
+  text-overflow: ellipsis;
+}
+.slide-box[data-overflow] {
+  text-align: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.item, button, .mm-list > div, .slide-select):is(:hover, :focus-within)
+    .slide-box[data-overflow],
+  .slide-box[data-overflow]:is(:hover, [data-auto]) {
+    --edge: min(12px, 15%);
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--edge),
+      black calc(100% - var(--edge)),
+      transparent
+    );
+    mask-size: calc(100% + var(--edge)) 100%;
+    animation: reveal-edges var(--cycle) infinite;
+    & > .slide-line {
+      overflow: visible;
+      animation: reveal-label var(--cycle) infinite;
+    }
+  }
+}
+/* Leave the first and last characters unmasked during the pauses. */
+@keyframes reveal-edges {
+  0%,
+  14%,
+  100% {
+    mask-position: right;
+  }
+  76%,
+  94% {
+    mask-position: left;
+  }
+  95% {
+    mask-position: right;
+  }
+}
+@keyframes reveal-label {
+  0%,
+  14% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  14% {
+    animation-timing-function: cubic-bezier(0.22, 0.12, 0.78, 0.88);
+  }
+  76%,
+  89% {
+    transform: translateX(var(--travel));
+    opacity: 1;
+  }
+  94% {
+    transform: translateX(var(--travel));
+    opacity: 0;
+  }
+  95% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.slide-select {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  flex: 1;
+}
+.slide-select > [aria-hidden] {
+  display: none;
+}
+@media (forced-colors: none) {
+  .slide-select select {
+    width: 100%;
+    text-indent: -10000px;
+  }
+  .slide-select option {
+    text-indent: 0;
+  }
+  .slide-select > [aria-hidden] {
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    inset-inline: 10px 24px;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .slide-select select:disabled + span {
+    opacity: 0.5;
+  }
+}

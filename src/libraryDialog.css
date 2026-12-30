@@ -1,0 +1,91 @@
+.library-dialog {
+  margin: auto;
+  width: min(440px, 94vw);
+  border: 1px solid #484848;
+  border-radius: 12px;
+  color: inherit;
+  background: var(--panel);
+  box-shadow: 0 24px 80px #000a;
+}
+.library-dialog::backdrop {
+  background: #0009;
+  backdrop-filter: blur(4px);
+}
+.library-dialog form {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  gap: 12px;
+  max-height: 90dvh;
+}
+.library-dialog :is(.dialog-heading, footer) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.library-dialog .dialog-heading {
+  flex: none;
+  font-size: 16px;
+}
+.library-dialog .dialog-heading button {
+  background: transparent;
+  margin-left: auto;
+  border: none;
+}
+.library-dialog button {
+  padding: 7px 12px;
+}
+.library-dialog :is(input:not([type="checkbox"]), textarea) {
+  display: block;
+  width: 100%;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px;
+  user-select: text;
+}
+.library-dialog :is(input, textarea):focus {
+  outline: 1px solid var(--accent);
+}
+.library-dialog [role="alert"] {
+  color: #ffa891;
+}
+.library-dialog footer {
+  justify-content: end;
+}
+.library-dialog [type="submit"] {
+  color: var(--well);
+  background: var(--accent);
+}
+.library-dialog.track-edit::backdrop {
+  background: #0006;
+  backdrop-filter: none;
+}
+.track-edit h2 {
+  font-weight: 600;
+}
+.track-edit h2 svg {
+  color: var(--playhead);
+}
+.track-edit p:not([role]) {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.track-edit textarea {
+  resize: vertical;
+  min-height: 5em;
+  max-height: 50dvh;
+  line-height: 1.5;
+}
+
+.track-edit fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.track-edit label > input {
+  margin-top: 5px;
+}
+.track-edit fieldset button {
+  justify-self: start;
+}

@@ -1,0 +1,54 @@
+aside .new-playlist {
+  color: var(--accent);
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+}
+aside .drop-target {
+  outline: 1px solid var(--accent);
+  outline-offset: -2px;
+}
+.playlist-dialog .playlist-options > * {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.playlist-options {
+  overflow: auto;
+  max-height: 42dvh;
+  scrollbar-width: thin;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.playlist-options > :is(button, label) {
+  width: 100%;
+  padding: 7px 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+.playlist-options label:hover,
+.playlist-options label:has(:checked) {
+  background: var(--control);
+}
+.playlist-options input {
+  accent-color: var(--accent);
+}
+.playlist-options img {
+  border-radius: 4px;
+}
+.playlist-options > :is(button, label) > span {
+  flex: 1;
+  min-width: 0;
+}
+.playlist-options small,
+.playlist-options p {
+  color: var(--muted);
+}
+.playlist-options p {
+  padding: 18px;
+}
+.playlist-dialog label > input:not([type="checkbox"]) {
+  margin-top: 6px;
+}

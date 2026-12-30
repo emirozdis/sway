@@ -1,0 +1,48 @@
+diff --git a/src/allin1/helpers.py b/src/allin1/helpers.py
+index 68f6bf2..b62e8c8 100644
+--- a/src/allin1/helpers.py
++++ b/src/allin1/helpers.py
+@@ -20 +20 @@ def run_inference(
+-  spec_path: Path,
++  spec_path: Union[Path, np.ndarray],
+@@ -26 +26 @@ def run_inference(
+-  spec = np.load(spec_path)
++  spec = spec_path if isinstance(spec_path, np.ndarray) else np.load(spec_path)
+diff --git a/src/allin1/spectrogram.py b/src/allin1/spectrogram.py
+index 96f7d5b..8274d93 100644
+--- a/src/allin1/spectrogram.py
++++ b/src/allin1/spectrogram.py
+@@ -11,0 +12,17 @@ from madmom.audio.spectrogram import FilteredSpectrogramProcessor, LogarithmicSp
++def spectrogram_processor():
++  # Define a pre-processing chain, which is copied from madmom.
++  frames = FramedSignalProcessor(
++    frame_size=2048,
++    fps=int(44100 / 441)
++  )
++  stft = ShortTimeFourierTransformProcessor()  # caching FFT window
++  filt = FilteredSpectrogramProcessor(
++    num_bands=12,
++    fmin=30,
++    fmax=17000,
++    norm_filters=True
++  )
++  spec = LogarithmicSpectrogramProcessor(mul=1, add=1)
++  return SequentialProcessor([frames, stft, filt, spec])
++
++
+@@ -26,14 +43 @@ def extract_spectrograms(demix_paths: List[Path], spec_dir: Path, multiprocess:
+-    # Define a pre-processing chain, which is copied from madmom.
+-    frames = FramedSignalProcessor(
+-      frame_size=2048,
+-      fps=int(44100 / 441)
+-    )
+-    stft = ShortTimeFourierTransformProcessor()  # caching FFT window
+-    filt = FilteredSpectrogramProcessor(
+-      num_bands=12,
+-      fmin=30,
+-      fmax=17000,
+-      norm_filters=True
+-    )
+-    spec = LogarithmicSpectrogramProcessor(mul=1, add=1)
+-    processor = SequentialProcessor([frames, stft, filt, spec])
++    processor = spectrogram_processor()

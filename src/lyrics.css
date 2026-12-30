@@ -1,0 +1,32 @@
+.timeline .lane:has(.lyric-strip) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 29px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.lyric-strip {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  padding: 0 12px;
+  background: #151515;
+  border-top: 1px solid #303030;
+  color: #f5f5f5;
+  font-size: 13px;
+  font-weight: 550;
+  min-width: 0;
+  overflow: hidden;
+}
+.lyric-strip strong { color: var(--color); font-size: 11px; }
+.lyric-strip small { color: var(--color); font-variant-numeric: tabular-nums; text-align: right; min-width: 58px; font-size: 12px; }
+.line-strip:has(.line-status) { grid-template-columns: 16px minmax(0, 1fr) auto minmax(0, 1fr) auto; }
+.line-status { color: #999; font-size: 9px; letter-spacing: .04em; white-space: nowrap; }
+.word-strip { grid-template-columns: 16px minmax(0, 1fr) minmax(50px, max-content) 58px minmax(0, 1fr); }
+.word-past, .word-future { min-width: 0; overflow: hidden; display: flex; align-items: center; gap: 7px; white-space: nowrap; color: #8f9297; }
+.word-past { justify-content: flex-end; mask-image: linear-gradient(to right, transparent, #000 12%); }
+.word-future { mask-image: linear-gradient(to left, transparent, #000 12%); }
+.word-future .next-word { color: #f5f5f5; font-weight: 650; }
+.word-now { position: relative; min-width: 0; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; border-radius: 4px; padding: 3px 8px; color: #8f9297; }
+.word-now.active { color: var(--color); background: color-mix(in srgb, var(--color) 13%, #151515); font-weight: 700; }
+.word-progress { position: absolute; bottom: 0; left: 0; height: 2px; background: var(--color); }
+.line-status { grid-column: 5; }

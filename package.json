@@ -1,0 +1,41 @@
+{
+  "name": "sway",
+  "version": "1.0.0",
+  "description": "Two-deck DJ studio with native macOS audio, local stem separation and phrase detection",
+  "main": "electron.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "desktop": "npm run native && npm run build && electron electron.cjs",
+    "start": "npm run build && node server.mjs",
+    "native": "sh native/setup.sh",
+    "analysis": "bash scripts/setup-analysis.sh",
+    "package": "npm run native && npm run build && bash scripts/package-mac.sh"
+  },
+  "type": "module",
+  "dependencies": {
+    "@radix-ui/react-dropdown-menu": "^2.2.4",
+    "@tailwindcss/vite": "^4.3.5",
+    "idb": "^8.0.4",
+    "lucide-react": "^1.91.0",
+    "motion": "^15.0.2",
+    "music-metadata": "^13.5.1",
+    "node-taglib-sharp": "^6.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true,
+  "productName": "Sway"
+}

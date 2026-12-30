@@ -1,0 +1,16 @@
+node_modules/
+dist/
+release/
+*.node
+*.dylib
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+.env*
+.venv/
+.cache/
+.build/
+*.wav
+*.pcm
+*.sqlite*
